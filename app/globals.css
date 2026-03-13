@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Dental Clinic Premium Color Palette */
+  --background: #FFFFFF;
+  --foreground: #333333;
+  
+  /* Soft Medical Blue - section backgrounds */
+  --card: #FFFFFF;
+  --card-foreground: #333333;
+  
+  /* Light backgrounds */
+  --popover: #FFFFFF;
+  --popover-foreground: #333333;
+  
+  /* Professional Navy Blue - primary actions */
+  --primary: #1E6FB9;
+  --primary-foreground: #FFFFFF;
+  
+  /* Soft Blue - secondary backgrounds */
+  --secondary: #EAF6FF;
+  --secondary-foreground: #1E3A5F;
+  
+  /* Muted states */
+  --muted: #F6F8FA;
+  --muted-foreground: #666666;
+  
+  /* Mint Green accent */
+  --accent: #E6F7F1;
+  --accent-foreground: #1E3A5F;
+  
+  /* Destructive */
+  --destructive: #DC3545;
+  --destructive-foreground: #FFFFFF;
+  
+  /* Borders and inputs */
+  --border: #E8EEF3;
+  --input: #E8EEF3;
+  --ring: #1E6FB9;
+  
+  /* Chart colors */
+  --chart-1: #1E6FB9;
+  --chart-2: #2DD4BF;
+  --chart-3: #1E3A5F;
+  --chart-4: #CFEFFF;
+  --chart-5: #E6F7F1;
+  
+  --radius: 0.75rem;
+  
+  /* Navy Blue - deep accent */
+  --navy: #1E3A5F;
+  --navy-foreground: #FFFFFF;
+  
+  /* Soft Pink - subtle warmth */
+  --soft-pink: #FFE8EF;
+  
+  /* Light Dental Blue */
+  --dental-blue: #CFEFFF;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), 'Poppins', system-ui, sans-serif;
+  --font-serif: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-soft-pink: var(--soft-pink);
+  --color-dental-blue: var(--dental-blue);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations for dental clinic */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.2s; }
+.stagger-4 { animation-delay: 0.3s; }
+.stagger-5 { animation-delay: 0.4s; }
+.stagger-6 { animation-delay: 0.5s; }
